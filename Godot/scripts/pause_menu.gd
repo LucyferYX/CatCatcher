@@ -40,6 +40,12 @@ func _on_settings_pressed() -> void:
 	$CenterContainer.show()
 
 
+func _on_restart_pressed() -> void:
+	get_tree().paused = false
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE   # walk mode captures it again on start
+	get_tree().reload_current_scene()
+
+
 func _on_menu_pressed() -> void:
 	get_tree().paused = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

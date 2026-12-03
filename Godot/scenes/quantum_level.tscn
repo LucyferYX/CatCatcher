@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bgtiyak4dj5ti"]
 
 [ext_resource type="PackedScene" uid="uid://d2k3mob7d4bda" path="res://scenes/field.tscn" id="1_eexyx"]
-[ext_resource type="Script" uid="uid://bbl1swgkgqq62" path="res://scripts/cat_wander.gd" id="2_q304k"]
 [ext_resource type="Texture2D" uid="uid://5i1m4newby0c" path="res://assets/textures/CatSprite1.png" id="3_an7ue"]
 [ext_resource type="Shader" uid="uid://cwlwqvos8oo0h" path="res://ui/glass_panel.gdshader" id="4_m73a8"]
 [ext_resource type="Script" uid="uid://vkmchqi3txhq" path="res://ui/glass_panel.gd" id="5_h6qc7"]
@@ -10,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://2yg4x8dl3ajn" path="res://assets/ui/ring_fill.png" id="7_wu6h1"]
 [ext_resource type="Texture2D" uid="uid://dj8h2ucxljjc4" path="res://assets/textures/CatIcon.svg" id="8_2isxe"]
 [ext_resource type="PackedScene" uid="uid://de2is0nbsfmj4" path="res://scenes/cat_card.tscn" id="9_wu6h1"]
+[ext_resource type="Script" uid="uid://44ptcmiwbjq5" path="res://scripts/quantum_level.gd" id="10_level"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_wu6h1"]
 shader = ExtResource("4_m73a8")
@@ -18,23 +18,160 @@ shader_parameter/corner_radii = Vector4(0, 0, 90, 0)
 shader_parameter/blur_px = 12.0
 shader_parameter/frost = 0.06
 
+[sub_resource type="Animation" id="Animation_2isxe"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.25524217, 1.1844015, -3.3993974)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(-0.31336236, -0.22836812, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:cat_progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HUD/TopLeft:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4g8cx"]
+resource_name = "intro"
+length = 5.2
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Camera3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7, 2.1666667, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.25524217, 1.1844015, -3.3993974), Vector3(-0.30396953, 1.2499553, -3.2008111), Vector3(-0.8276346, 1.7345097, -1.9105375), Vector3(-6.558816, 4.80056, 7.9322104)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Camera3D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.7, 2.1666667, 4.5),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector3(-0.31336236, -0.22836812, 0), Vector3(-0.3744489, -0.27636474, 0), Vector3(-0.8325974, -0.6123401, 0), Vector3(-0.93295425, -1.10976, 0)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath(".:cat_progress")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0.8, 3.8000002),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [0.0, 1.0]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("HUD/TopLeft:modulate")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(4.4, 5),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 0), Color(1, 1, 1, 1)]
+}
+tracks/4/type = "method"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath(".")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0.2, 2.3, 3.8, 4.266667, 5.2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1),
+"values": [{
+"args": [],
+"method": &"open_hut_door"
+}, {
+"args": [false],
+"method": &"close_hut_door"
+}, {
+"args": [false],
+"method": &"split_cat"
+}, {
+"args": [0.5],
+"method": &"close_gate"
+}, {
+"args": [],
+"method": &"show_start"
+}]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_r327f"]
+_data = {
+&"RESET": SubResource("Animation_2isxe"),
+&"intro": SubResource("Animation_4g8cx")
+}
+
 [node name="QuantumLevel" type="Node3D" unique_id=1729626503]
+script = ExtResource("10_level")
 
 [node name="Field" parent="." unique_id=589490337 instance=ExtResource("1_eexyx")]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1470828616]
-transform = Transform3D(0.64278764, 0.58682406, -0.4924039, 0, 0.64278764, 0.76604444, 0.76604444, -0.4924039, 0.41317594, -3.5, 7, 5)
+transform = Transform3D(0.974037, 0.06978622, -0.21536371, 0, 0.95130235, 0.30825892, 0.22638828, -0.30025566, 0.92660373, -0.25524217, 1.1844015, -3.3993974)
 current = true
-fov = 60.0
 
-[node name="Cat" type="Node3D" parent="." unique_id=10552044]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
-script = ExtResource("2_q304k")
-wander_radius = 2.0
+[node name="GameView" type="Marker3D" parent="." unique_id=1470828617]
+transform = Transform3D(0.44487643, 0.719503, -0.53329206, 0, 0.5954632, 0.8033826, 0.895592, -0.35740596, 0.26490754, -6.558816, 4.80056, 7.9322104)
 
-[node name="Sprite3D" type="Sprite3D" parent="Cat" unique_id=1048893740]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22, 0)
-pixel_size = 0.0005
+[node name="IntroCat" type="Node3D" parent="." unique_id=10552044]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.35, -5.6)
+
+[node name="Sprite3D" type="Sprite3D" parent="IntroCat" unique_id=1048893740]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.44, 0)
+flip_h = true
+pixel_size = 0.001
 billboard = 1
 alpha_cut = 2
 texture = ExtResource("3_an7ue")
@@ -42,6 +179,7 @@ texture = ExtResource("3_an7ue")
 [node name="HUD" type="CanvasLayer" parent="." unique_id=168877729]
 
 [node name="TopLeft" type="PanelContainer" parent="HUD" unique_id=990901176]
+modulate = Color(1, 1, 1, 0)
 material = SubResource("ShaderMaterial_wu6h1")
 offset_right = 101.0
 offset_bottom = 101.0
@@ -58,6 +196,7 @@ layout_mode = 2
 theme_override_constants/separation = 16
 
 [node name="InkRing" type="TextureProgressBar" parent="HUD/TopLeft/VBoxContainer/Top" unique_id=1261844297]
+unique_name_in_owner = true
 layout_mode = 2
 value = 85.0
 fill_mode = 4
@@ -89,6 +228,7 @@ theme_override_font_sizes/font_size = 18
 text = "LEVEL 1"
 
 [node name="TimeLabel" type="Label" parent="HUD/TopLeft/VBoxContainer/Top/Info" unique_id=329983433]
+unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 36
 text = "1:30"
@@ -116,4 +256,43 @@ layout_mode = 2
 [node name="CatCard4" parent="HUD/TopLeft/VBoxContainer/Cats" unique_id=1838274821 instance=ExtResource("9_wu6h1")]
 layout_mode = 2
 
+[node name="SkipHint" type="Label" parent="HUD" unique_id=383372434]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.75)
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -52.0
+offset_right = -24.0
+offset_bottom = -20.0
+grow_horizontal = 0
+grow_vertical = 0
+theme_override_font_sizes/font_size = 18
+text = "Press Space to skip"
+horizontal_alignment = 2
+
+[node name="StartLabel" type="Label" parent="HUD" unique_id=333610448]
+unique_name_in_owner = true
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -70.0
+offset_right = 250.0
+offset_bottom = 70.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 96
+text = "START!"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="PauseMenu" parent="." unique_id=1181191506 instance=ExtResource("5_m73a8")]
+
+[node name="IntroAnimation" type="AnimationPlayer" parent="." unique_id=1085203162]
+libraries/ = SubResource("AnimationLibrary_r327f")

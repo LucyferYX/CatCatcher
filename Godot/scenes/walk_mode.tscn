@@ -11,7 +11,7 @@
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_5m0d8"]
 radius = 0.25
-height = 1.5
+height = 1.3
 
 [node name="World" type="Node3D" unique_id=1891973766]
 
@@ -25,10 +25,10 @@ script = ExtResource("2_70d60")
 shape = SubResource("CapsuleShape3D_5m0d8")
 
 [node name="Camera3D" type="Camera3D" parent="Player" unique_id=354689898]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.55, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 0)
 
 [node name="Cat1" type="Node3D" parent="." unique_id=1628081013]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.03267, 0, 4.9021792)
 script = ExtResource("3_svpjq")
 wander_radius = 2.0
 
@@ -40,7 +40,7 @@ alpha_cut = 2
 texture = ExtResource("4_q3ffw")
 
 [node name="Cat2" type="Node3D" parent="." unique_id=1376020130]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5141139, 0, -0.080408335)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3.546784, 0, 3.8217707)
 script = ExtResource("3_svpjq")
 wander_radius = 2.0
 
@@ -52,7 +52,7 @@ alpha_cut = 2
 texture = ExtResource("5_e5yjv")
 
 [node name="Cat3" type="Node3D" parent="." unique_id=1330328470]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.3344145, 0, -0.993968)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.69825554, 0, 2.9082112)
 script = ExtResource("3_svpjq")
 wander_radius = 2.0
 
@@ -64,7 +64,7 @@ alpha_cut = 2
 texture = ExtResource("6_hq0b1")
 
 [node name="Cat4" type="Node3D" parent="." unique_id=1081253906]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.334056, 0, 2.3110008)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.30138588, 0, 6.21318)
 script = ExtResource("3_svpjq")
 wander_radius = 2.0
 

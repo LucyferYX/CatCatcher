@@ -1,11 +1,12 @@
 extends Node3D
 ## Witch's hut extras, attached to the imported hut.
 ## 1. Door: the "HutDoor" node (origin = hinge) swings inward when the player comes close.
+##    It has a solid collision box that swings with it.
 ## 2. Porch ramp: an invisible wedge over the steps, so the player can walk up them.
 
 @export var open_angle_deg := 100.0
 @export var open_time := 0.7                          # seconds to open / close
-@export var trigger_size := Vector3(2.4, 2.4, 4.0)    # zone around the doorway (metres, hut space)
+@export var trigger_size := Vector3(1.8, 2.4, 3.0)    # zone around the doorway (metres, hut space)
 
 @export_group("Porch ramp")
 @export var add_porch_ramp := true
@@ -28,6 +29,8 @@ func _ready() -> void:
 		push_warning("hut_door.gd: no 'HutDoor' node in the hut.")
 		return
 	_closed_y = _door.rotation.y
+	if _door is MeshInstance3D:
+		_add_door_collision(_door as MeshInstance3D)
 
 	# Invisible trigger zone, centred on the doorway, reaching outside and inside.
 	var area := Area3D.new()
@@ -44,6 +47,21 @@ func _ready() -> void:
 	area.position = Vector3(middle, _door.position.y + trigger_size.y / 2.0, _door.position.z)
 	area.body_entered.connect(_on_body_entered)
 	area.body_exited.connect(_on_body_exited)
+
+
+func _add_door_collision(door: MeshInstance3D) -> void:
+	# Child of the door, so it turns with it. Animatable = a moving solid that pushes the player.
+	var bb := door.get_aabb()
+	var shape := BoxShape3D.new()
+	shape.size = bb.size
+	var col := CollisionShape3D.new()
+	col.shape = shape
+	col.position = bb.get_center()
+	var body := AnimatableBody3D.new()
+	body.name = "DoorBody"
+	body.sync_to_physics = false
+	body.add_child(col)
+	door.add_child(body)
 
 
 func _add_ramp() -> void:
@@ -78,6 +96,20 @@ func _on_body_exited(body: Node3D) -> void:
 		_bodies_near = maxi(_bodies_near - 1, 0)
 		if _bodies_near == 0:
 			_swing(false)
+
+
+## For scripted moments (the cat leaving the hut), independent of the trigger zone.
+func open_door() -> void:
+	_swing(true)
+
+
+func close_door(instant := false) -> void:
+	if instant and _door:
+		if _tween:
+			_tween.kill()
+		_door.rotation.y = _closed_y
+		return
+	_swing(false)
 
 
 func _swing(open: bool) -> void:

@@ -3,19 +3,19 @@ extends RefCounted
 ## Scatters the nature props (assets/models/nature/*.glb) around the field.
 ## Used by scripts/tools/scatter_field_nature.gd (the one-click editor script).
 ##
-## The idea (like the concept art): the open field in the middle, where the cat runs,
-## stays almost empty; further out the grass and flowers get denser and denser.
+## The fenced field and the dirt path stay empty; going away from the fence the grass
+## and flowers get denser and denser.
 ## Props come in little clusters (a clump of grass + some flowers + maybe a grass patch
 ## underneath), and grass patches hug the hut walls. The same SEED always gives the
 ## same layout; change SEED for a different random layout.
 
 # ---------------------------------------------------------------- PARAMETERS
 const SEED := 3
-const CENTER := Vector2(0.5, 0.8)       # (x, z) middle of the open field where the cat runs
-const CLEAR_RADIUS := 2.6               # nothing grows closer than this to CENTER (metres)
-const FULL_RADIUS := 7.5                # from this distance on, the grass is at its densest
-const STRETCH_X := 1.3                  # the open field is this much wider along x than along z
-const AREA := Rect2(-11, -15, 27, 24.5) # where props may go: x -11..16, z -15..9.5
+const PEN_CENTER := Vector2(-4, 4.2)    # oval fenced field (x, z centre) ...
+const PEN_HALF := Vector2(5.2, 3.8)     # ... and its half width / half depth: kept empty
+const CLEAR_MARGIN := 0.5               # nothing grows closer than this to the fence
+const FULL_DIST := 3.5                  # from this distance off the fence, the grass is at its densest
+const AREA := Rect2(-17, -16, 36, 30)   # where props may go: x -17..19, z -16..14
 const CLUSTER_SPACING := 1.35           # distance between clusters where it is densest (smaller = more)
 const SPARSE_SPACING := 3.2             # ... and where it is sparsest (near the clear middle)
 const NOISE_FREQ := 0.12                # size of the denser/thinner blotches (smaller = bigger blotches)
@@ -24,7 +24,9 @@ const SCALE := Vector2(1.0, 1.5)        # random size range of grass and flower 
 const PATCH_SCALE := Vector2(1.0, 1.35) # random size range of the flat grass patches
 # Hut (witch_hut.glb at (0, 0, -6)): walls x -2.1..2.1, z -7.3..-4.7; porch to x 2.7, z -3.56
 const HUT_RECT := Rect2(-2.1, -7.3, 4.8, 3.74)
-const PATH_RECT := Rect2(-0.9, -3.6, 1.8, 2.8)  # kept free in front of the porch steps
+# The dirt path from the porch steps to the gate (x, z points), kept free.
+const ROUTE: Array[Vector2] = [Vector2(0, -3.6), Vector2(0, -2.75), Vector2(-0.5, -0.9), Vector2(-1.02, 1.09)]
+const ROUTE_CLEAR := 0.8
 const HUG_HUT := true                   # grass patches along the hut walls
 const HUG_STEP := 1.1                   # distance between patches along the walls
 
@@ -63,8 +65,7 @@ static func populate(into: Node3D, scene_owner: Node) -> int:
 
 
 func _density(p: Vector2) -> float:
-	var d := Vector2((p.x - CENTER.x) / STRETCH_X, p.y - CENTER.y).length()
-	var base := smoothstep(CLEAR_RADIUS, FULL_RADIUS, d)
+	var base := smoothstep(CLEAR_MARGIN, FULL_DIST, _pen_dist(p))
 	var blotch := clampf(1.0 + NOISE_STRENGTH * 1.6 * noise.get_noise_2d(p.x, p.y), 0.0, 1.3)
 	var near_hut := 1.0 - smoothstep(0.0, 2.5, _dist_to_rect(p, HUT_RECT))
 	return clampf(base * blotch + 0.4 * near_hut, 0.0, 1.0)
@@ -76,8 +77,24 @@ func _dist_to_rect(p: Vector2, r: Rect2) -> float:
 	return Vector2(dx, dz).length()
 
 
+## Roughly how far p is outside the oval fence (negative = inside).
+func _pen_dist(p: Vector2) -> float:
+	var d := p - PEN_CENTER
+	var k := Vector2(d.x / PEN_HALF.x, d.y / PEN_HALF.y).length()
+	if k < 0.001:
+		return -minf(PEN_HALF.x, PEN_HALF.y)
+	return d.length() * (1.0 - 1.0 / k)
+
+
+func _on_route(p: Vector2, margin: float) -> bool:
+	for i in range(ROUTE.size() - 1):
+		if Geometry2D.get_closest_point_to_segment(p, ROUTE[i], ROUTE[i + 1]).distance_to(p) < margin:
+			return true
+	return false
+
+
 func _blocked(p: Vector2, margin: float) -> bool:
-	return HUT_RECT.grow(margin).has_point(p) or PATH_RECT.has_point(p)
+	return HUT_RECT.grow(margin).has_point(p) or _pen_dist(p) < CLEAR_MARGIN 			or _on_route(p, ROUTE_CLEAR)
 
 
 func _pick(weights: Dictionary) -> String:
@@ -126,7 +143,7 @@ func _hug_hut() -> void:
 		for i in range(steps + 1):
 			var p := a + along * (i * HUG_STEP + rng.randf_range(-0.2, 0.2))
 			p += out * rng.randf_range(0.0, 0.25)
-			if PATH_RECT.grow(0.3).has_point(p):
+			if _on_route(p, ROUTE_CLEAR + 0.3):
 				continue
 			var yaw := -atan2(along.y, along.x) + rng.randf_range(-0.25, 0.25)
 			_place("patch_strip", p, yaw, rng.randf_range(PATCH_SCALE.x, PATCH_SCALE.y))
