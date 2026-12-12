@@ -1,0 +1,73 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/guide_overlay.gd" id="1_ov"]
+[ext_resource type="Shader" path="res://ui/guide_dim.gdshader" id="2_dim"]
+[ext_resource type="Script" path="res://ui/glass_panel.gd" id="3_glass"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_dim"]
+shader = ExtResource("2_dim")
+shader_parameter/hole = Vector4(0, 0, 0, 0)
+shader_parameter/pad = 10.0
+shader_parameter/radius = 18.0
+shader_parameter/blur_px = 5.0
+shader_parameter/dim = 0.5
+shader_parameter/fade = 1.0
+shader_parameter/ring_color = Color(0.38, 0.9, 1, 1)
+
+[node name="GuideOverlay" type="CanvasLayer"]
+process_mode = 3
+layer = 20
+script = ExtResource("1_ov")
+
+[node name="Dim" type="ColorRect" parent="."]
+material = SubResource("ShaderMaterial_dim")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Card" type="PanelContainer" parent="."]
+custom_minimum_size = Vector2(440, 0)
+offset_right = 440.0
+offset_bottom = 200.0
+script = ExtResource("3_glass")
+
+[node name="VBox" type="VBoxContainer" parent="Card"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Card/VBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 32
+text = "Title"
+
+[node name="Body" type="RichTextLabel" parent="Card/VBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(400, 0)
+layout_mode = 2
+theme_override_font_sizes/normal_font_size = 20
+bbcode_enabled = true
+text = "Text"
+fit_content = true
+scroll_active = false
+
+[node name="Buttons" type="HBoxContainer" parent="Card/VBox"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="SkipButton" type="Button" parent="Card/VBox/Buttons"]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0.65)
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Don't show guides"
+
+[node name="GotItButton" type="Button" parent="Card/VBox/Buttons"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+focus_mode = 0
+text = "Got it  [Space]"

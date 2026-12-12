@@ -53,6 +53,18 @@ func gate_position() -> Vector3:
 	return to_global(Vector3(p.x, 0.0, p.y))
 
 
+## Corners of the gate in world space (both posts, ground and top, with the "H"): for highlighting it.
+func gate_points() -> Array[Vector3]:
+	var tg := deg_to_rad(gate_angle_deg)
+	var speed := (_oval(tg + 0.001) - _oval(tg - 0.001)).length() / 0.002
+	var half := (gate_width / 2.0) / speed
+	var pts: Array[Vector3] = []
+	for g in [_oval(tg - half), _oval(tg + half)]:
+		pts.append(to_global(Vector3(g.x, 0.0, g.y)))
+		pts.append(to_global(Vector3(g.x, GATE_HEIGHT + 0.6, g.y)))
+	return pts
+
+
 ## True if the world point lies inside the oval, at least `margin` metres from the fence.
 func contains(p: Vector3, margin := 0.4) -> bool:
 	var l := to_local(p)

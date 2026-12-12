@@ -64,7 +64,15 @@ layout_mode = 2
 
 [node name="ButtonPlayLevel" type="Button" parent="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer" unique_id=1643063843]
 layout_mode = 2
-text = "Play level"
+text = "Continue"
+
+[node name="ButtonLevels" type="Button" parent="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer" unique_id=1643063999]
+layout_mode = 2
+text = "Level select"
+
+[node name="ButtonGuide" type="Button" parent="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer" unique_id=1643063998]
+layout_mode = 2
+text = "Guide"
 
 [node name="ButtonExploreTheLevel" type="Button" parent="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer" unique_id=1711080425]
 layout_mode = 2
@@ -83,6 +91,8 @@ unique_name_in_owner = true
 layout_mode = 1
 
 [connection signal="pressed" from="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer/ButtonPlayLevel" to="CanvasLayer/Menu" method="_on_play_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer/ButtonLevels" to="CanvasLayer/Menu" method="_on_levels_pressed"]
+[connection signal="pressed" from="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer/ButtonGuide" to="CanvasLayer/Menu" method="_on_guide_pressed"]
 [connection signal="pressed" from="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer/ButtonExploreTheLevel" to="CanvasLayer/Menu" method="_on_explore_pressed"]
 [connection signal="pressed" from="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer/ButtonSettings" to="CanvasLayer/Menu" method="_on_settings_pressed"]
 [connection signal="pressed" from="CanvasLayer/Menu/CenterContainer/GlassPanel/VBoxContainer/ButtonQuit" to="CanvasLayer/Menu" method="_on_quit_pressed"]

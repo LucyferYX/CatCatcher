@@ -46,6 +46,32 @@ func h_all() -> void:
 		h(q)
 
 
+## Controlled NOT: flips the target qubit in every basis state where the control qubit is 1.
+## Applied to a qubit in superposition it ENTANGLES the two qubits.
+func cnot(control: int, target: int) -> void:
+	var cbit := 1 << control
+	var tbit := 1 << target
+	for i in size():
+		if (i & cbit) != 0 and (i & tbit) == 0:
+			var a := amps[i]
+			amps[i] = amps[i | tbit]
+			amps[i | tbit] = a
+
+
+## Rotation about the Y axis by `theta` radians on qubit q (real amplitudes only):
+## |0> -> cos(theta/2)|0> + sin(theta/2)|1>. An uneven split: P(1) = sin^2(theta/2).
+func ry(q: int, theta: float) -> void:
+	var c := cos(theta / 2.0)
+	var s := sin(theta / 2.0)
+	var bit := 1 << q
+	for i in size():
+		if (i & bit) == 0:
+			var a := amps[i]
+			var b := amps[i | bit]
+			amps[i] = c * a - s * b
+			amps[i | bit] = s * a + c * b
+
+
 ## X (NOT) on qubit q: swaps the amplitudes of each pair that differs only in that qubit.
 func x(q: int) -> void:
 	var bit := 1 << q
@@ -67,6 +93,24 @@ func z(q: int) -> void:
 ## Flip the sign of ONE basis state (a phase flip on one possibility, e.g. one ghost in a puddle).
 func flip_sign(basis: int) -> void:
 	amps[basis] = -amps[basis]
+
+
+## "Inversion about the mean": every amplitude is mirrored around the average amplitude.
+## Together with flip_sign on the wanted state this is one Grover step.
+func diffuse() -> void:
+	var mean := 0.0
+	for a in amps:
+		mean += a
+	mean /= size()
+	for i in size():
+		amps[i] = 2.0 * mean - amps[i]
+
+
+## One Grover step: mark the wanted state (sign flip), then invert about the mean.
+## From an equal split this raises the wanted state's probability step by step.
+func grover_step(marked: int) -> void:
+	flip_sign(marked)
+	diffuse()
 
 
 # ------------------------------------------------------------- measurement

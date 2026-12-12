@@ -59,9 +59,17 @@ text = "Resume"
 layout_mode = 2
 text = "Restart"
 
+[node name="ButtonLevels" type="Button" parent="CenterContainer/GlassPanel/VBoxContainer" unique_id=1366516998]
+layout_mode = 2
+text = "Level select"
+
 [node name="Button" type="Button" parent="CenterContainer/GlassPanel/VBoxContainer" unique_id=1366516939]
 layout_mode = 2
 text = "Settings"
+
+[node name="ButtonGuide" type="Button" parent="CenterContainer/GlassPanel/VBoxContainer" unique_id=1366516997]
+layout_mode = 2
+text = "Guide"
 
 [node name="ButtonMainMenu" type="Button" parent="CenterContainer/GlassPanel/VBoxContainer" unique_id=1172204633]
 layout_mode = 2
@@ -82,5 +90,7 @@ grow_vertical = 1
 
 [connection signal="pressed" from="CenterContainer/GlassPanel/VBoxContainer/ButtonResume" to="." method="_on_resume_pressed"]
 [connection signal="pressed" from="CenterContainer/GlassPanel/VBoxContainer/ButtonRestart" to="." method="_on_restart_pressed"]
+[connection signal="pressed" from="CenterContainer/GlassPanel/VBoxContainer/ButtonLevels" to="." method="_on_levels_pressed"]
 [connection signal="pressed" from="CenterContainer/GlassPanel/VBoxContainer/Button" to="." method="_on_settings_pressed"]
+[connection signal="pressed" from="CenterContainer/GlassPanel/VBoxContainer/ButtonGuide" to="." method="_on_guide_pressed"]
 [connection signal="pressed" from="CenterContainer/GlassPanel/VBoxContainer/ButtonMainMenu" to="." method="_on_menu_pressed"]

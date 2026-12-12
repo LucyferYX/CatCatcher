@@ -3631,7 +3631,6 @@ gate_width = 1.5
 post_spacing = 1.2
 gate_open = true
 gate_color = Color(0.52156866, 0.16470589, 0.11372549, 1)
-trigger_size = null
 
 [node name="CatRoute" type="Path3D" parent="." unique_id=1311260513]
 curve = SubResource("Curve3D_route")

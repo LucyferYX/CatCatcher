@@ -1,0 +1,171 @@
+[gd_scene format=3 uid="uid://k3i35e85e8t1"]
+
+[ext_resource type="Script" uid="uid://brvrftcqpjsid" path="res://scripts/end_card.gd" id="1_end"]
+[ext_resource type="Shader" uid="uid://cwlwqvos8oo0h" path="res://ui/glass_panel.gdshader" id="2_byytp"]
+[ext_resource type="Script" uid="uid://vkmchqi3txhq" path="res://ui/glass_panel.gd" id="2_glass"]
+[ext_resource type="Texture2D" uid="uid://cgrb1yuhxwge0" path="res://assets/ui/star_empty.png" id="4_star"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_f2as8"]
+shader = ExtResource("2_byytp")
+shader_parameter/rect_size = Vector2(320, 556)
+shader_parameter/corner_radii = Vector4(24, 24, 24, 24)
+shader_parameter/blur_px = 12.0
+shader_parameter/frost = 0.06
+
+[node name="EndCard" type="CanvasLayer" unique_id=321498917]
+layer = 9
+script = ExtResource("1_end")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1997457554]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.29411766)
+
+[node name="CenterContainer" type="CenterContainer" parent="." unique_id=1432722162]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GlassPanel" type="PanelContainer" parent="CenterContainer" unique_id=493027000]
+material = SubResource("ShaderMaterial_f2as8")
+custom_minimum_size = Vector2(320, 0)
+layout_mode = 2
+script = ExtResource("2_glass")
+metadata/_custom_type_script = "uid://vkmchqi3txhq"
+
+[node name="VBox" type="VBoxContainer" parent="CenterContainer/GlassPanel" unique_id=1823898952]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="Title" type="Label" parent="CenterContainer/GlassPanel/VBox" unique_id=408666441]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "Caught!"
+horizontal_alignment = 1
+
+[node name="Stars" type="HBoxContainer" parent="CenterContainer/GlassPanel/VBox" unique_id=1264317246]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 6
+alignment = 1
+
+[node name="Star1" type="TextureRect" parent="CenterContainer/GlassPanel/VBox/Stars" unique_id=687995352]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star2" type="TextureRect" parent="CenterContainer/GlassPanel/VBox/Stars" unique_id=1593436623]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Star3" type="TextureRect" parent="CenterContainer/GlassPanel/VBox/Stars" unique_id=1320590775]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+texture = ExtResource("4_star")
+expand_mode = 1
+stretch_mode = 5
+
+[node name="Score" type="Label" parent="CenterContainer/GlassPanel/VBox" unique_id=790147780]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 30
+text = "Score  1000"
+horizontal_alignment = 1
+
+[node name="Best" type="Label" parent="CenterContainer/GlassPanel/VBox" unique_id=1797429427]
+unique_name_in_owner = true
+modulate = Color(1, 0.85, 0.45, 1)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Best  1000"
+horizontal_alignment = 1
+
+[node name="Stats" type="GridContainer" parent="CenterContainer/GlassPanel/VBox" unique_id=898864974]
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/h_separation = 40
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="LoopsName" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=1642773630]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "Loops"
+
+[node name="Loops" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=513831589]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+horizontal_alignment = 2
+
+[node name="TimeName" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=486944001]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "Time"
+
+[node name="Time" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=1445181720]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+horizontal_alignment = 2
+
+[node name="InkName" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=1708739993]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "Ink used"
+
+[node name="Ink" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=2084950287]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+horizontal_alignment = 2
+
+[node name="PowerupsName" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=1730176542]
+modulate = Color(1, 1, 1, 0.7)
+layout_mode = 2
+text = "Power-ups"
+
+[node name="Powerups" type="Label" parent="CenterContainer/GlassPanel/VBox/Stats" unique_id=1843963898]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+text = "0"
+horizontal_alignment = 2
+
+[node name="Gap" type="Control" parent="CenterContainer/GlassPanel/VBox" unique_id=1488860908]
+custom_minimum_size = Vector2(0, 4)
+layout_mode = 2
+
+[node name="NextButton" type="Button" parent="CenterContainer/GlassPanel/VBox" unique_id=87009700]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Next level"
+
+[node name="RetryButton" type="Button" parent="CenterContainer/GlassPanel/VBox" unique_id=87009756]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Retry"
+
+[node name="LevelsButton" type="Button" parent="CenterContainer/GlassPanel/VBox" unique_id=1528392318]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Levels"
+
+[node name="MenuButton" type="Button" parent="CenterContainer/GlassPanel/VBox" unique_id=1705009722]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Main menu"

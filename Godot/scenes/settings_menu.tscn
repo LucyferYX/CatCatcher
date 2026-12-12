@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://c66nc68em7nbq" path="res://scripts/settings_menu.gd" id="1_wswnh"]
 [ext_resource type="Script" uid="uid://vkmchqi3txhq" path="res://ui/glass_panel.gd" id="2_wswnh"]
 
-[sub_resource type="ShaderMaterial" id="ShaderMaterial_cr101"]
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_wswnh"]
 shader = ExtResource("1_cr101")
 shader_parameter/rect_size = Vector2(360, 176)
 shader_parameter/corner_radii = Vector4(24, 24, 24, 24)
@@ -29,7 +29,7 @@ grow_horizontal = 2
 grow_vertical = 2
 
 [node name="GlassPanel" type="PanelContainer" parent="CenterContainer" unique_id=1908834339]
-material = SubResource("ShaderMaterial_cr101")
+material = SubResource("ShaderMaterial_wswnh")
 custom_minimum_size = Vector2(360, 0)
 layout_mode = 2
 script = ExtResource("2_wswnh")
